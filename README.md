@@ -1,7 +1,7 @@
 # ForeverDots
 
 Countdown bars for your damage-over-time spells (`/dots`). A World of Warcraft addon for the WoW Forever client (interface 16001), installed and
-updated by the TrinityForeverCore launcher's Addons tab.
+updated by the ForeverCoreProject launcher's Addons tab.
 
 - **Folders:** `ForeverDots`, which go in the game's `Interface/AddOns`.
 - **By:** Karrz.

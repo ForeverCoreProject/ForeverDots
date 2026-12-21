@@ -1,4 +1,4 @@
-# ForeverDots - a WoW Forever addon from Karrz's bot tree, packaged for the TrinityForeverCore launcher. Nothing to compile.
+# ForeverDots - a WoW Forever addon from Karrz's bot tree, packaged for the ForeverCoreProject launcher. Nothing to compile.
 #   make package          dist/ForeverDots-<version>.zip
 #   make check            package, then check the zip the way the launcher's website reads it
 #   make sync REF=<ref>   merge upstream's changes since UPSTREAM's REF (three-way; keeps our edits)

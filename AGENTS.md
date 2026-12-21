@@ -1,7 +1,7 @@
 # AGENTS.md — ForeverDots
 
 Our copy of the ForeverDots addon (`ForeverDots`), forked from Karrz's bot tree (Karrz1/ForeverCore `forever-bots`,
-`src/modules/PlayerbotV2/Addon`) and packaged for the TrinityForeverCore launcher. The cross-tree agreements in
+`src/modules/PlayerbotV2/Addon`) and packaged for the ForeverCoreProject launcher. The cross-tree agreements in
 `~/Developer/github.com/blairham/AGENTS.md` apply; this file adds what is specific to this repository.
 
 ## Quick reference

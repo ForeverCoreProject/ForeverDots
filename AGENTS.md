@@ -29,6 +29,18 @@ Our copy of the ForeverDots addon (`ForeverDots`), forked from Karrz's bot tree 
 ## CI and release
 
 - `.github/workflows/ci.yml` runs `make check` on every push and PR.
-- **Releasing is a `vX.Y.Z` tag** (the first is `v0.0.0`). `release.yml` runs `make check` at the tag's version and
-  publishes `ForeverDots-<version>.zip` with a `release.json` marking it as the WoW Forever (interface 16001) build. The
-  launcher's Addons tab finds it because the website lists `TrinityForeverCore/ForeverDots` in its `sources.json`.
+- **Releasing is release-please's.** Every push to `main` updates one standing pull request, `chore(main): release
+  X.Y.Z`, with the bump and the CHANGELOG.md section worked out from the Conventional Commit subjects since the last
+  release. **Merging it is the release, and only the maintainer merges it**: release-please tags `vX.Y.Z`, creates the
+  GitHub release, and calls `release.yml`, which runs `make check` at the tag's version, adds the build's provenance
+  (`UPSTREAM`) to the notes and attaches `ForeverDots-<version>.zip` and a `release.json` marking it as the WoW
+  Forever (interface 16001) build. The launcher's Addons tab finds it because the website lists
+  `ForeverCoreProject/ForeverDots` in its `sources.json` and reads the latest release. A hand-pushed tag releases
+  nothing.
+- **PR titles are Conventional Commits** (`pr-title.yml` checks them): `feat(scope): …` is a minor bump while below
+  1.0, `fix: …` a patch, `feat!: …` breaking; `docs`/`ci`/`build`/`refactor`/`test`/`chore`/`style` are left out of the
+  changelog. The squash commit takes the PR title. A commit that reached `main` with another subject can be named for
+  release-please by a `BEGIN_COMMIT_OVERRIDE` … `END_COMMIT_OVERRIDE` block in its merged PR's body (messages
+  separated by a blank line; never write the opening marker anywhere else in a body).
+- Release-please runs as the organization's release GitHub App: `RELEASE_APP_CLIENT_ID` (variable) and
+  `RELEASE_APP_PRIVATE_KEY` (secret), both organization-wide, so its pull request triggers the checks.
